@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  /* -- Palette: utility-locate paint on asphalt & blueprint paper -- */
+  --color-asphalt: #1e2124;
+  --color-asphalt-soft: #2a2e33;
+  --color-concrete: #eae5da;
+  --color-concrete-dim: #dcd6c8;
+  --color-paint-orange: #ff6a13;
+  --color-paint-blue: #0072ce;
+  --color-paint-yellow: #ffc24c;
+  --color-paint-green: #2e8b57;
+  --color-paint-red: #d62828;
+  --color-ink: #1e2124;
+  --color-ink-soft: #55585c;
+
+  --font-display: "Oswald", "Arial Narrow", sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+html {
+  background: var(--color-concrete);
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Blueprint-grid backdrop used behind the dashboard */
+.grid-paper {
+  background-color: var(--color-concrete);
+  background-image:
+    linear-gradient(rgba(30, 33, 36, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 33, 36, 0.055) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.dark-grid-paper {
+  background-color: var(--color-asphalt);
+  background-image:
+    linear-gradient(rgba(234, 229, 218, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(234, 229, 218, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Stenciled uppercase headings, like road-marking paint */
+.stencil {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* Dashed "spray paint" connector used in the agent pipeline trail */
+.paint-dash {
+  stroke-dasharray: 9 7;
+}
+
+@keyframes dash-travel {
+  to {
+    stroke-dashoffset: -160;
+  }
+}
+
+.paint-dash-animate {
+  animation: dash-travel 3.2s linear infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.65; }
+}
+
+.pulse-dot {
+  animation: pulse-dot 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paint-dash-animate,
+  .pulse-dot {
+    animation: none !important;
+  }
+}
+
+/* perforated ticket-stub edge */
+.ticket-edge {
+  position: relative;
+}
+.ticket-edge::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  top: 0;
+  height: 1px;
+  background-image: radial-gradient(circle, var(--color-concrete) 2px, transparent 2.5px);
+  background-size: 12px 100%;
+  background-repeat: repeat-x;
+}
+
+::selection {
+  background: var(--color-paint-orange);
+  color: white;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-paint-blue);
+  outline-offset: 2px;
+}
